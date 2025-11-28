@@ -25,7 +25,7 @@ Project hỗ trợ các chức năng cơ bản cho việc quản lý:
 ---
 
 ## ⚙️ Hướng dẫn cài đặt và chạy project
-
+Nhớ import file sql để chạy 
 ### 1️⃣ Clone project
 ```bash
 git clone https://github.com/<username>/<repo-name>.git
