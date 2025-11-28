@@ -1,0 +1,678 @@
+:root {
+    --sidebar-width: 280px;
+    --sidebar-bg: #1e2a38;
+    --sidebar-color: #e9ecef;
+    --sidebar-active-bg: #3498db;
+    --sidebar-hover-bg: #2c3e50;
+    --header-height: 80px;
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --accent: #ff6b6b;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --info: #3498db;
+    --danger: #e74c3c;
+    --light-bg: #f8fafc;
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Sidebar */
+#sidebar {
+    position: fixed;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-color);
+    transition: var(--transition);
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+#sidebar .sidebar-header {
+    padding: 25px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar .sidebar-header h3 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: white;
+}
+
+#sidebar .sidebar-header p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li a {
+    padding: 14px 25px;
+    display: block;
+    color: var(--sidebar-color);
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 500;
+    border-left: 4px solid transparent;
+    position: relative;
+}
+
+#sidebar ul li a:hover {
+    background: var(--sidebar-hover-bg);
+    padding-left: 30px;
+    border-left: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+#sidebar ul li.active > a {
+    background: var(--sidebar-active-bg);
+    border-left: 4px solid white;
+}
+
+#sidebar ul li a i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Content */
+#content {
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: var(--transition);
+    background-color: var(--light-bg);
+}
+
+/* Header */
+.admin-header {
+    height: var(--header-height);
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+/* Main content */
+.main-content {
+    padding: 25px;
+}
+
+/* Card styles */
+.admin-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 25px;
+    transition: var(--transition);
+    background: #fff;
+    overflow: hidden;
+}
+
+.admin-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.admin-card .card-header {
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 18px 25px;
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.admin-card .card-body {
+    padding: 25px;
+}
+
+/* Page header */
+.page-header {
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--card-shadow);
+}
+
+.page-header h1 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb-item a:hover {
+    color: white;
+}
+
+.breadcrumb-item.active {
+    color: white;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 10px 20px;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, var(--secondary), var(--primary));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* Table */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 15px;
+    border-top: 1px solid #dee2e6;
+}
+
+.table td {
+    padding: 15px;
+    vertical-align: middle;
+    border-top: 1px solid #f1f1f1;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+/* Badges */
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Room image */
+.room-image {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: var(--transition);
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.room-image:hover {
+    transform: scale(2.5);
+    z-index: 9999;
+    position: relative;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Action buttons */
+.action-buttons {
+    white-space: nowrap;
+}
+
+.action-buttons .btn {
+    padding: 6px 12px;
+    margin-right: 5px;
+}
+
+/* Alert */
+.alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: var(--card-shadow);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    :root {
+        --sidebar-width: 240px;
+    }
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -var(--sidebar-width);
+    }
+    
+    #content {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    #sidebar.active {
+        margin-left: 0;
+    }
+    
+    #content.active {
+        width: calc(100% - var(--sidebar-width));
+        margin-left: var(--sidebar-width);
+    }
+    
+    .sidebar-collapse-btn {
+        display: block !important;
+    }
+    
+    .main-content {
+        padding: 15px;
+    }
+}
+
+.sidebar-collapse-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: none;
+    padding: 10px;
+}
+
+.dropdown-item {
+    border-radius: 6px;
+    padding: 8px 15px;
+    transition: var(--transition);
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Stats cards */
+.stats-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stats-card .card-body {
+    padding: 20px;
+}
+
+.stats-card .icon-container {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* Customer suggestions dropdown */
+#customer-suggestions {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    position: absolute;
+    width: calc(100% - 120px);
+}
+
+#customer-suggestions .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f1f1f1;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#customer-suggestions .list-group-item:last-child {
+    border-bottom: none;
+}
+
+#customer-suggestions .list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+#customer-suggestions .list-group-item strong {
+    color: var(--primary);
+}
+
+/* Service suggestions dropdown */
+#service-suggestions {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    position: absolute;
+    width: 100%;
+}
+
+#service-suggestions .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f1f1f1;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#service-suggestions .list-group-item:last-child {
+    border-bottom: none;
+}
+
+#service-suggestions .list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Room cards */
+.room-card {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    transition: var(--transition);
+    cursor: pointer;
+    height: 100%;
+    overflow: hidden;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-color: var(--secondary);
+}
+
+.room-card.selected {
+    border-color: var(--secondary);
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.room-image-card {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.room-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.room-features {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.room-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+}
+
+/* Service cards */
+.service-card {
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    transition: var(--transition);
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-color: var(--secondary);
+}
+
+.service-card.selected {
+    border-color: var(--secondary);
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.service-price {
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+/* Summary card */
+.summary-card {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: between;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.summary-label {
+    flex: 1;
+    font-weight: 500;
+}
+
+.summary-value {
+    flex: 1;
+    text-align: right;
+    font-weight: 600;
+}
+
+.summary-total {
+    font-size: 1.25rem;
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+/* Loading animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Form enhancements */
+.form-control:focus, .form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border-color: #ced4da;
+}
+/* Thêm vào cuối file admin.css */
+
+/* Room list container */
+.room-list-header {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Scrollable room list */
+#room-list {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* Selected room info */
+#selected-room-info {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Step headers */
+.admin-card .card-header {
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 18px 25px;
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Form step indicators */
+.form-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.step-label {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .room-list-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .form-check {
+        align-self: center;
+    }
+    
+    .summary-card {
+        margin-top: 15px;
+    }
+}
+
+/* Loading states */
+#room-loading, #service-loading {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Empty states */
+#no-services-message {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+#no-services-message:hover {
+    opacity: 1;
+}
+
+/* Smooth transitions */
+.room-card, .service-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus states for better accessibility */
+.form-control:focus, 
+.form-select:focus, 
+.btn:focus {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Custom scrollbar for room list */
+#room-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#room-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#room-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+#room-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
